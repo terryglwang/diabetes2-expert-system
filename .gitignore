@@ -1,11 +1,45 @@
+# Python
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 .Python
+*.egg-info/
+dist/
+build/
+
+# Virtual Environment
 env/
 venv/
+.venv/
 ENV/
-diabetes_system.db
+
+# Database (生产环境保留数据库)
 *.db
+!template.db
+
+# PDF Reports
 *.pdf
+
+# Logs
+logs/
+*.log
+
+# IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Deployment
+.env
+.arts/
+backups/
+
+# Temporary
+*.tmp
+*.bak

@@ -1,0 +1,65 @@
+version: '1.0'
+name: diabetes-expert-system
+description: 2型糖尿病辅助诊疗专家系统
+
+components:
+  app:
+    type: python
+    runtime: python3.9
+    framework: flask
+    entrypoint: app:app
+    port: 5000
+    
+    dependencies:
+      - flask>=2.3.0
+      - fpdf2>=2.7.0
+      - gunicorn>=21.0.0
+    
+    environment:
+      DEBUG: "False"
+      FLASK_ENV: production
+      PORT: "5000"
+    
+    health_check:
+      path: /
+      interval: 30s
+      timeout: 10s
+    
+    resources:
+      cpu: 1
+      memory: 2Gi
+    
+    scaling:
+      min_replicas: 1
+      max_replicas: 3
+    
+    persistence:
+      - name: data
+        mount_path: /app/data
+        size: 1Gi
+      
+      - name: logs
+        mount_path: /app/logs
+        size: 1Gi
+
+deployment:
+  strategy: rolling_update
+  replicas: 2
+  
+  ingress:
+    enabled: true
+    host: diabetes-app.example.com
+    tls: false
+
+monitoring:
+  enabled: true
+  metrics:
+    - cpu_usage
+    - memory_usage
+    - request_count
+    - response_time
+
+logging:
+  enabled: true
+  level: info
+  retention: 7d
